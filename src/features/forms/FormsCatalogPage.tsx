@@ -119,11 +119,19 @@ export const FormsCatalogPage: React.FC = () => {
                 </span>
                 <button
                   type="button"
-                  onClick={() => navigate(`/fichas/${form.formId}`)}
+                  onClick={() => {
+                    if (form.repeatRule === 'una_por_visita' && formRecords.length > 0) {
+                      navigate(`/fichas/${form.formId}?responseId=${formRecords[0].id}`);
+                    } else {
+                      navigate(`/fichas/${form.formId}?new=1`);
+                    }
+                  }}
                   className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#142D43] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#1f4261] dark:bg-[#367395]"
                 >
                   <Plus className="h-3.5 w-3.5" />
-                  Nueva {form.formId}
+                  {form.repeatRule === 'una_por_visita' && formRecords.length > 0
+                    ? `Abrir ${form.formId}`
+                    : `Nueva ${form.formId}`}
                 </button>
               </div>
             </div>

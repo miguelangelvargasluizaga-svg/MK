@@ -54,6 +54,7 @@ export const UnitsNeedsPage: React.FC = () => {
   const needs = (survey?.needs || []).filter((n) => !n.archived);
   const findings = (survey?.findings || []).filter((f) => !f.archived);
   const interviews = (survey?.interviews || []).filter((i) => !i.archived);
+  const formResponses = (survey?.formResponses || []).filter((r) => !r.archived);
 
   return (
     <div className="space-y-6">
@@ -134,7 +135,20 @@ export const UnitsNeedsPage: React.FC = () => {
                   <p className="text-sm font-semibold">{u.name}</p>
                   <p className="text-xs text-slate-500">{u.componentTypes.join(', ')}</p>
                 </div>
-                <button type="button" onClick={() => navigate(`/fichas/F-04?unitId=${u.id}`)} className="min-h-[36px] rounded-lg border border-slate-300 px-3 text-xs font-semibold">Abrir F-04</button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const existingF04 = formResponses.find((r) => r.formId === 'F-04' && r.unitId === u.id);
+                    navigate(
+                      existingF04
+                        ? `/fichas/F-04?responseId=${existingF04.id}&unitId=${u.id}`
+                        : `/fichas/F-04?unitId=${u.id}`
+                    );
+                  }}
+                  className="min-h-[36px] rounded-lg border border-slate-300 px-3 text-xs font-semibold"
+                >
+                  Abrir F-04
+                </button>
               </div>
             ))}
           </div>
@@ -185,7 +199,20 @@ export const UnitsNeedsPage: React.FC = () => {
                   <p className="text-sm font-semibold">{n.title}</p>
                   <p className="text-xs text-slate-500">Fuente: {n.source || 'Sin fuente'}</p>
                 </div>
-                <button type="button" onClick={() => navigate(`/fichas/F-03?needId=${n.id}`)} className="min-h-[36px] rounded-lg border border-slate-300 px-3 text-xs font-semibold">Ficha F-03</button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const existingF03 = formResponses.find((r) => r.formId === 'F-03' && r.needId === n.id);
+                    navigate(
+                      existingF03
+                        ? `/fichas/F-03?responseId=${existingF03.id}&needId=${n.id}`
+                        : `/fichas/F-03?needId=${n.id}`
+                    );
+                  }}
+                  className="min-h-[36px] rounded-lg border border-slate-300 px-3 text-xs font-semibold"
+                >
+                  Ficha F-03
+                </button>
               </div>
             ))}
           </div>
@@ -292,7 +319,18 @@ export const UnitsNeedsPage: React.FC = () => {
               <div key={ent.id} className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
                 <div className="flex justify-between items-center">
                   <span className="font-mono text-xs font-bold text-[#367395]">{ent.code}</span>
-                  <button type="button" onClick={() => navigate('/fichas/F-02')} className="text-xs font-semibold text-[#367395] hover:underline">Abrir F-02</button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const existingF02 = ent.formResponseId
+                        ? formResponses.find((r) => r.id === ent.formResponseId)
+                        : formResponses.find((r) => r.formId === 'F-02');
+                      navigate(existingF02 ? `/fichas/F-02?responseId=${existingF02.id}` : '/fichas/F-02');
+                    }}
+                    className="text-xs font-semibold text-[#367395] hover:underline"
+                  >
+                    Abrir F-02
+                  </button>
                 </div>
                 <p className="text-sm font-semibold">{ent.roleTitle}</p>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-1"><strong>Declarado:</strong> {ent.declaredInfo || '—'}</p>
