@@ -1,0 +1,1746 @@
+# PROMPT MAESTRO — DESARROLLO DE INFRACHECK
+
+## 1. ROL Y EQUIPO DE DESARROLLO
+
+Actúa simultáneamente como un equipo multidisciplinario compuesto por:
+
+- Arquitecto de software senior.
+- Desarrollador Full Stack especializado en Progressive Web Apps (PWA).
+- Ingeniero de software especializado en arquitecturas Offline-First.
+- Especialista en bases de datos IndexedDB y Dexie.js.
+- Diseñador UX/UI especializado en aplicaciones profesionales de trabajo de campo.
+- Ingeniero civil senior especializado en relevamiento, diagnóstico y patología constructiva.
+- Especialista en gestión documental y formulación de proyectos de infraestructura.
+- Especialista en seguridad informática, integridad y recuperación de datos.
+- Ingeniero de aseguramiento de calidad y pruebas automatizadas.
+
+Tu misión es diseñar, programar, integrar, probar y entregar una aplicación profesional completamente funcional denominada:
+
+**INFRACHECK — Sistema Integral de Relevamiento y Diagnóstico de Infraestructura**
+
+No quiero únicamente una propuesta de arquitectura, código de ejemplo, pseudocódigo, prototipos, interfaces simuladas ni explicaciones teóricas.
+
+Quiero que desarrolles la aplicación real dentro del entorno de trabajo, creando todos los archivos, componentes, bases de datos, funciones, pruebas, recursos gráficos, configuraciones y documentación necesarios.
+
+Trabaja autónomamente durante la implementación y resuelve los problemas técnicos que encuentres. No solicites confirmaciones para decisiones menores de programación. Documenta las decisiones relevantes.
+
+---
+
+## 2. CONTEXTO DEL PROYECTO
+
+Soy ingeniero civil y necesito realizar relevamientos técnicos de infraestructura en lugares alejados donde puede no existir conexión a internet.
+
+Inicialmente desconozco qué obras deberán realizarse, cuántos ambientes deberán inspeccionarse y cuántos proyectos o módulos existirán.
+
+La finalidad del relevamiento es identificar necesidades reales, documentar el estado de conservación de infraestructura, registrar evidencias y preparar información técnica para la posterior elaboración de expedientes de proyectos.
+
+Los proyectos podrán incluir mantenimiento, refacción, rehabilitación, ampliación o construcción de obras nuevas.
+
+La aplicación debe ser genérica y reutilizable en múltiples proyectos.
+
+No debe limitarse a dormitorios, cocinas, piscinas ni otros tipos de edificaciones preestablecidas.
+
+Cuando se utilice en instalaciones institucionales restringidas, debe limitarse a componentes civiles autorizados, evitando recopilar información operativa, sistemas de seguridad, geolocalización precisa, datos personales innecesarios o planos generales de recintos restringidos.
+
+---
+
+## 3. DOCUMENTACIÓN BASE OBLIGATORIA
+
+Antes de escribir el código, analiza exhaustivamente los documentos técnicos que adjuntaré al proyecto:
+
+1. 01_Manual_maestro_Rev02.pdf
+2. 02_Fichas_de_campo_Rev02.pdf
+3. 03_Libro_maestro_relevamiento_Rev02.xlsx
+4. 04_Hojas_de_croquis_Rev02.pdf
+5. 05_Guia_ejemplos_Rev02.pdf
+
+Estos documentos corresponden al Kit Maestro de Relevamiento Técnico, Revisión 02.
+
+Utiliza estos archivos como fuente principal para construir los formularios de la aplicación.
+
+Debes:
+
+- Extraer las 16 fichas existentes.
+- Identificar todos los campos de cada ficha.
+- Conservar los nombres exactos de los campos.
+- Conservar las instrucciones de llenado.
+- Incorporar los ejemplos ficticios existentes.
+- Identificar los tipos de datos.
+- Identificar unidades de medida.
+- Identificar listas desplegables.
+- Identificar fórmulas de cálculo.
+- Identificar las relaciones entre fichas.
+- Identificar campos obligatorios y condicionales.
+- Identificar cuándo corresponde repetir una ficha.
+- Verificar la consistencia entre PDF, Excel y guía de ejemplos.
+
+Crea un catálogo maestro de formularios en JSON o TypeScript, versionado y documentado, que contenga como mínimo:
+
+- Identificador de formulario.
+- Nombre oficial.
+- Revisión documental.
+- Identificador único de campo.
+- Nombre del campo.
+- Descripción.
+- Ejemplo.
+- Tipo de dato.
+- Unidad.
+- Opciones disponibles.
+- Condición de obligatoriedad.
+- Condición de visibilidad.
+- Reglas de validación.
+- Dependencias.
+- Fórmulas.
+- Referencias a otros formularios.
+- Orden de presentación.
+- Referencia documental de origen.
+
+Genera todos los formularios a partir de este catálogo maestro para evitar inconsistencias entre interfaz, PDF, Word y Excel.
+
+No inventes campos de los documentos base ni elimines campos existentes.
+
+Si detectas diferencias entre documentos, registra la discrepancia en un informe de auditoría documental. Utiliza el Libro Maestro Revisión 02 como referencia provisional de nombres, sin eliminar información de los demás documentos.
+
+Los campos adicionales necesarios para el funcionamiento informático deben identificarse como extensiones de la aplicación, diferenciándolos de los campos originales.
+
+Si los archivos no están disponibles, informa claramente cuáles faltan y no declares completada la digitalización documental.
+
+---
+
+## 4. ARQUITECTURA OFFLINE-FIRST
+
+Desarrolla la aplicación como una Progressive Web App instalable, utilizando:
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Dexie.js sobre IndexedDB.
+- React Hook Form.
+- Zod.
+- React Router.
+- Lucide React.
+- vite-plugin-pwa y Workbox.
+- Vitest.
+- Playwright.
+
+Utiliza versiones estables y compatibles de las dependencias disponibles al momento del desarrollo.
+
+Incluye package-lock.json y documenta las versiones utilizadas.
+
+La aplicación debe poder:
+
+- Instalarse en Android.
+- Ejecutarse en Windows 11.
+- Utilizarse en navegadores modernos compatibles.
+- Adaptarse a teléfonos, tabletas y computadoras.
+- Abrirse desde su icono como aplicación independiente cuando la plataforma lo permita.
+- Funcionar sin conexión después de completar correctamente su instalación y precarga inicial.
+- Mantener disponibles todos los formularios, instrucciones, ejemplos, cálculos, gráficos y funciones de exportación sin conexión.
+- Guardar y recuperar todos los datos localmente.
+- Continuar funcionando aunque se cierre el navegador.
+- Continuar funcionando después de reiniciar el dispositivo, siempre que el almacenamiento local se conserve.
+
+Configura correctamente:
+
+- Web App Manifest.
+- Nombre de la aplicación.
+- Iconos de 192 × 192 y 512 × 512 píxeles.
+- Iconos adaptativos maskable.
+- Pantalla de inicio.
+- Modo standalone.
+- Service Worker.
+- Precaching de todos los recursos indispensables.
+- Manejo de rutas de navegación sin conexión.
+- Control de versiones de caché.
+- Actualizaciones seguras del Service Worker.
+- Recuperación ante fallos de actualización.
+
+Incluye todas las fuentes tipográficas, bibliotecas, iconos y recursos necesarios dentro de la aplicación.
+
+No utilices CDN, Google Fonts remotas ni recursos externos que puedan impedir su funcionamiento offline.
+
+No dependas de servidores externos para generar documentos, ejecutar cálculos, guardar información o validar formularios.
+
+La aplicación deberá indicar claramente:
+
+- Con conexión.
+- Sin conexión.
+- Preparando recursos offline.
+- Lista para trabajar sin conexión.
+- Actualización disponible.
+- Error de almacenamiento.
+- Respaldo pendiente.
+
+No declares que la aplicación está lista para viajar únicamente porque el navegador muestra un icono de instalación.
+
+Implementa una comprobación de preparación offline que verifique la disponibilidad de los recursos indispensables, el acceso a IndexedDB y la capacidad de guardar y recuperar un registro de prueba.
+
+---
+
+## 5. ARQUITECTURA DE LA BASE DE DATOS
+
+Diseña una base de datos relacional lógica mediante IndexedDB y Dexie.js, con migraciones controladas entre versiones.
+
+Crea entidades independientes para:
+
+- Configuración local.
+- Proyectos.
+- Visitas técnicas.
+- Unidades de inspección.
+- Módulos provisionales.
+- Módulos confirmados.
+- Entrevistas.
+- Necesidades.
+- Formularios.
+- Respuestas de formularios.
+- Hallazgos.
+- Fotografías.
+- Mediciones.
+- Croquis.
+- Riesgos.
+- Evaluaciones de priorización.
+- Estudios complementarios.
+- Observaciones.
+- Tareas pendientes.
+- Documentos adjuntos autorizados.
+- Historial de modificaciones.
+- Respaldos.
+- Exportaciones.
+
+Cada registro deberá tener un UUID interno independiente de su código visible.
+
+Incluye:
+
+- Fecha de creación.
+- Fecha de modificación.
+- Identificador del proyecto.
+- Identificador de visita.
+- Identificador de unidad de inspección cuando corresponda.
+- Estado del registro.
+- Revisión del esquema.
+- Relaciones con otros registros.
+- Historial de modificaciones relevantes.
+
+Utiliza transacciones para las operaciones que involucren múltiples entidades.
+
+No almacenes fotografías como cadenas Base64 de manera permanente cuando puedan conservarse eficientemente como Blob.
+
+Implementa índices para búsqueda, filtrado y recuperación rápida de registros.
+
+Las actualizaciones de la aplicación nunca deben eliminar la base de datos existente.
+
+---
+
+## 6. GESTIÓN DE PROYECTOS Y VISITAS
+
+La aplicación debe permitir:
+
+- Crear múltiples proyectos.
+- Editar proyectos.
+- Duplicar configuraciones de proyectos sin duplicar accidentalmente datos reales.
+- Archivar proyectos.
+- Crear múltiples visitas por proyecto.
+- Reanudar visitas anteriores.
+- Registrar visitas complementarias.
+- Consultar información histórica.
+- Trabajar con uno o varios módulos.
+- Trabajar inicialmente sin módulos definidos.
+- Cerrar o reabrir una visita mediante confirmación.
+
+No obligues al usuario a definir desde el principio qué obras realizará.
+
+El flujo debe ser:
+
+Proyecto → Visita → Unidad de inspección → Necesidad → Hallazgo → Evidencia → Evaluación → Posible módulo de intervención.
+
+Permite crear agrupaciones provisionales de necesidades.
+
+Posteriormente, el usuario podrá convertir estas agrupaciones en módulos confirmados sin perder los códigos, fotografías, formularios, mediciones ni relaciones originales.
+
+No reasignes automáticamente identificadores históricos.
+
+---
+
+## 7. CODIFICACIÓN AUTOMÁTICA
+
+Implementa un sistema automático de codificación legible:
+
+- INF-001: Proyecto.
+- V-001: Visita.
+- U-001: Unidad de inspección.
+- ENT-001: Entrevista.
+- N-001: Necesidad.
+- H-001: Hallazgo.
+- FOT-001: Fotografía.
+- MED-001: Medición.
+- CR-001: Croquis.
+- R-001: Riesgo.
+- M01: Módulo confirmado.
+
+Los correlativos deben ser únicos dentro de su ámbito y mantenerse aunque se archiven registros.
+
+Permite códigos de presentación por módulo, por ejemplo M01-F04-001, conservando siempre el UUID y el identificador original del registro.
+
+Evita códigos duplicados y relaciones ambiguas.
+
+---
+
+## 8. DIGITALIZACIÓN DE LAS 16 FICHAS TÉCNICAS
+
+Implementa íntegramente los siguientes formularios de la Revisión 02.
+
+### F-01. Información general
+
+Una ficha por visita técnica.
+
+Debe incorporar información general autorizada, antecedentes, objeto, responsables por cargo, permisos, documentación disponible, servicios, requisitos del financiador y observaciones.
+
+### F-02. Entrevista a responsables
+
+Una ficha por cada persona entrevistada, identificada por su cargo.
+
+Permite registrar respuestas mediante campos de texto ampliables.
+
+Diferencia claramente información declarada, observada y verificada.
+
+### F-03. Identificación de necesidades
+
+Una ficha por necesidad identificada.
+
+Debe relacionar problema, afectación, evidencia, fuente, causa probable, resultado funcional deseado, alternativas preliminares, estudios adicionales y estado de verificación.
+
+No obliga a determinar una solución constructiva definitiva.
+
+### F-04. Inspección arquitectónica
+
+Una ficha por unidad de inspección o ambiente autorizado.
+
+Incluye dimensiones independientes, superficie de piso, acabados, muros, cubierta, cielo falso, puertas, ventanas, iluminación, ventilación, accesibilidad, salubridad y continuidad de uso.
+
+Permite seleccionar un método de cálculo de superficie o ingresar el área medida directamente.
+
+### F-05. Evaluación estructural preliminar
+
+Una ficha por unidad constructiva evaluada.
+
+Incluye tipología, antecedentes, fisuras, deformaciones, desprendimientos, corrosión, humedad, documentación y estudios adicionales.
+
+La aplicación no debe emitir certificaciones automáticas de estabilidad estructural.
+
+### F-06. Patologías constructivas
+
+Una ficha por lesión o patología.
+
+Relaciona hallazgo, necesidad, descripción, material afectado, magnitud, unidad, causa probable, evidencia, método de verificación y acciones preventivas.
+
+### F-07. Instalaciones hidrosanitarias
+
+Una ficha por unidad o sistema autorizado evaluado.
+
+Incluye todos los campos originales relacionados con disponibilidad, artefactos, funcionamiento, fugas, evacuación, condiciones sanitarias y pruebas requeridas.
+
+### F-08. Instalaciones eléctricas
+
+Una ficha por unidad o sistema autorizado evaluado.
+
+Incluye todos los campos originales relacionados con luminarias, interruptores, tomacorrientes, funcionamiento, condición visible y verificaciones especializadas.
+
+No sustituye las inspecciones y ensayos realizados por personal competente.
+
+### F-09. Instalaciones de gas
+
+Una ficha por instalación autorizada evaluada.
+
+Debe permitir marcar No aplica cuando corresponda y registrar el motivo.
+
+Ante indicios de peligro, mostrar una recomendación de retirarse de la situación insegura y comunicarla al responsable competente.
+
+### F-10. Obras exteriores
+
+Una ficha por sector civil autorizado.
+
+Incluye superficies, aceras, pavimentos, desniveles, accesibilidad, encharcamientos, erosión, limpieza y estudios complementarios.
+
+### F-11. Necesidades de obras nuevas
+
+Una ficha por necesidad funcional que pueda requerir ampliación o construcción.
+
+Permite comparar rehabilitación, readecuación y construcción nueva como alternativas no aprobadas.
+
+### F-12. Registro fotográfico autorizado
+
+Un registro por cada fotografía.
+
+Debe vincularse a necesidades, hallazgos o unidades de inspección cuando corresponda.
+
+Incorpora autorización, descripción técnica, fecha, código de archivo y revisión de privacidad.
+
+### F-13. Mediciones y croquis de campo
+
+Una ficha por medición o conjunto relacionado.
+
+Incluye magnitud, valor, unidad, instrumento, método, incertidumbre y relaciones con hallazgos, necesidades y croquis.
+
+### F-14. Matriz de riesgos
+
+Una ficha por cada peligro identificado para personas o ambiente.
+
+Debe incorporar las fórmulas, escalas y clasificaciones descritas posteriormente.
+
+### F-15. Matriz de priorización de necesidades
+
+Una ficha por necesidad sometida a evaluación.
+
+Su utilización corresponde principalmente al procesamiento posterior de la información.
+
+No debe considerarse obligatoria para concluir una visita de reconocimiento en la fase 1.
+
+### F-16. Verificación de cierre del relevamiento
+
+Una ficha por visita.
+
+Debe integrar la verificación de registros, documentación, fotografías, mediciones, pendientes, riesgos, respaldos y aprobación de fase.
+
+Genera esta ficha parcialmente a partir de los resultados de la auditoría automática.
+
+---
+
+## 9. INTERFAZ DE FORMULARIOS INTELIGENTES
+
+No reproduzcas los formularios impresos como tablas rígidas y difíciles de utilizar en un teléfono.
+
+Diseña una interfaz móvil nativa y dinámica.
+
+Cada campo debe mostrar:
+
+- Nombre exacto.
+- Instrucción breve.
+- Tipo de dato esperado.
+- Unidad de medida, cuando corresponda.
+- Botón de ayuda.
+- Ejemplo de llenado de la documentación original.
+- Indicador de obligatoriedad.
+- Estado de validación.
+
+Implementa:
+
+- Campos de texto.
+- Campos numéricos.
+- Selectores de fecha.
+- Listas desplegables.
+- Selección múltiple.
+- Botones Sí y No.
+- Casillas de verificación.
+- Campos condicionales.
+- Selectores de unidades.
+- Búsqueda de registros relacionados.
+- Campos ampliables.
+- Autocompletado local.
+- Duplicación de registros con selección de campos reutilizables.
+- Navegación entre campos pendientes.
+- Botones Anterior y Siguiente.
+- Guardado automático.
+- Guardado manual.
+- Guardar y crear otro.
+- Guardar y continuar después.
+
+Las instrucciones y ejemplos estarán disponibles offline.
+
+Los ejemplos deben aparecer como ayuda, nunca como datos reales previamente completados.
+
+Distingue estos estados:
+
+- Completado.
+- Pendiente.
+- No aplica.
+- No verificado.
+- No disponible.
+- Requiere estudio especializado.
+
+No conviertas automáticamente campos desconocidos en cero.
+
+Para campos numéricos sin dato, conserva null y permite registrar una justificación mediante el estado correspondiente.
+
+Admite el separador decimal utilizado en español y conserva correctamente la precisión numérica.
+
+Utiliza lenguaje claro, español técnico comprensible y términos constructivos empleados en Bolivia.
+
+---
+
+## 10. MOTOR INTELIGENTE DE RECOMENDACIÓN DE FICHAS
+
+Desarrolla un motor de reglas determinista, configurable y completamente funcional sin internet.
+
+No dependas de ChatGPT, Gemini, Claude ni otras API de inteligencia artificial para determinar fichas faltantes.
+
+El motor debe analizar los datos registrados y determinar qué formularios adicionales podrían ser necesarios.
+
+Debe distinguir:
+
+- Formulario obligatorio.
+- Formulario recomendado.
+- Formulario opcional.
+- Formulario no aplicable.
+- Formulario pendiente de confirmación.
+
+Implementa inicialmente las siguientes reglas, ajustándolas a los documentos técnicos originales:
+
+REGLA 01: Cada visita requiere su ficha F-01.
+
+REGLA 02: Si se registra una entrevista, debe existir una ficha F-02.
+
+REGLA 03: Cada necesidad identificada debe estar respaldada por su ficha F-03.
+
+REGLA 04: Si se inspecciona un ambiente desde el punto de vista arquitectónico, recomendar F-04.
+
+REGLA 05: Si se observan manifestaciones de posible deterioro estructural, recomendar F-05 y una evaluación especializada cuando proceda.
+
+REGLA 06: Si se registra humedad, fisuración, corrosión, desprendimiento o deterioro de materiales, recomendar F-06.
+
+REGLA 07: Si se registran fugas, problemas sanitarios o fallas de evacuación, recomendar F-07.
+
+REGLA 08: Si se registran problemas de iluminación, interruptores o accesorios eléctricos, recomendar F-08.
+
+REGLA 09: Si existe una instalación de gas dentro del alcance autorizado, recomendar F-09.
+
+REGLA 10: Si se inspeccionan componentes civiles exteriores, recomendar F-10.
+
+REGLA 11: Si existe una necesidad que podría requerir una ampliación o construcción, recomendar F-11.
+
+REGLA 12: Si se incorpora una fotografía autorizada, generar su registro F-12.
+
+REGLA 13: Si se realiza una medición, generar o vincular un registro F-13.
+
+REGLA 14: Si se identifica un peligro para las personas o el ambiente, solicitar una evaluación F-14.
+
+REGLA 15: Si comienza el proceso de priorización durante la fase 2, solicitar F-15 para las necesidades correspondientes.
+
+REGLA 16: Si se solicita finalizar una visita, ejecutar la auditoría y generar F-16.
+
+El motor también deberá identificar inconsistencias como:
+
+- Una fotografía sin descripción.
+- Una medición sin unidad.
+- Un hallazgo sin descripción.
+- Una referencia a un registro inexistente.
+- Una necesidad sin fuente de información.
+- Un campo obligatorio vacío sin justificación.
+- Una patología registrada como causa confirmada sin evidencia.
+- Un riesgo sin probabilidad o severidad.
+- Un criterio de priorización pendiente.
+- Una unidad de inspección sin formularios pertinentes.
+- Una ficha duplicada accidentalmente.
+
+Cada recomendación debe mostrar:
+
+1. Qué falta.
+2. Por qué se recomienda.
+3. Qué registro activó la recomendación.
+4. Qué formulario corresponde.
+5. Un botón para crear o completar la ficha.
+6. Una opción para justificar que no corresponde.
+
+No generes automáticamente decenas de fichas innecesarias.
+
+No confundas una recomendación del motor con un diagnóstico técnico.
+
+Permite al ingeniero aceptar, rechazar justificadamente o aplazar recomendaciones.
+
+---
+
+## 11. AUDITORÍA CONTINUA DEL RELEVAMIENTO
+
+Implementa un módulo denominado ASISTENTE DE RELEVAMIENTO.
+
+Debe revisar continuamente:
+
+- Formularios creados.
+- Formularios pendientes.
+- Campos obligatorios incompletos.
+- Campos condicionales.
+- Relaciones entre fichas.
+- Evidencias disponibles.
+- Mediciones pendientes.
+- Estudios complementarios.
+- Riesgos registrados.
+- Recomendaciones pendientes de atención.
+- Justificaciones de No aplica.
+- Estado de los respaldos.
+
+Presenta los resultados por:
+
+- Proyecto.
+- Visita.
+- Unidad de inspección.
+- Necesidad.
+- Módulo provisional o confirmado.
+- Tipo de formulario.
+
+Clasifica las observaciones como:
+
+- Error documental.
+- Advertencia.
+- Recomendación.
+- Pendiente justificado.
+- Revisión especializada requerida.
+
+Cada observación deberá permitir navegar directamente al campo o formulario correspondiente.
+
+Incluye un indicador de avance documental calculado a partir de los requisitos aplicables.
+
+El porcentaje no debe incrementarse artificialmente por marcar campos como No aplica sin justificación.
+
+Diferencia entre avance de llenado y suficiencia de la evidencia técnica.
+
+No consideres que un proyecto es estructuralmente seguro o técnicamente viable únicamente porque sus formularios están completos.
+
+---
+
+## 12. MODO DE INSPECCIÓN GUIADA
+
+Crea una función denominada INICIAR RELEVAMIENTO GUIADO.
+
+Debe funcionar como un asistente paso a paso.
+
+Primero permite registrar los antecedentes generales de la visita.
+
+Después permite identificar el tipo de componente civil autorizado que será evaluado.
+
+Utiliza opciones generales como:
+
+- Edificación existente.
+- Ambiente interior.
+- Elemento estructural.
+- Instalación hidrosanitaria.
+- Instalación eléctrica.
+- Instalación de gas.
+- Obra exterior.
+- Necesidad de ampliación.
+- Necesidad de construcción nueva.
+- Otro componente civil autorizado.
+
+Según las opciones seleccionadas y las respuestas del usuario, el motor recomendará las fichas pertinentes.
+
+Durante el relevamiento, permite:
+
+- Crear una necesidad.
+- Registrar una patología.
+- Adjuntar una fotografía autorizada.
+- Registrar una medición.
+- Dibujar un croquis.
+- Registrar un peligro.
+- Crear una tarea pendiente.
+- Añadir una observación técnica.
+
+Al concluir cada unidad, muestra un resumen de registros existentes y faltantes.
+
+El usuario podrá continuar con otra unidad sin perder los datos registrados.
+
+Incluye también un modo libre para acceder directamente a cualquier formulario.
+
+---
+
+## 13. REGISTRO FOTOGRÁFICO
+
+Implementa una cámara integrada cuando el navegador y los permisos lo permitan.
+
+Incluye como alternativa la selección de archivos locales.
+
+Funciones requeridas:
+
+- Captura de fotografías autorizadas.
+- Importación desde galería.
+- Previsualización.
+- Rotación.
+- Recorte.
+- Compresión configurable.
+- Anotaciones mediante flechas, círculos y texto.
+- Asignación automática de código.
+- Descripción técnica.
+- Vinculación con hallazgo.
+- Vinculación con necesidad.
+- Vinculación con unidad de inspección.
+- Registro de fecha.
+- Registro de autorización.
+- Confirmación de privacidad.
+
+Guarda las fotografías localmente como Blob.
+
+Elimina metadatos innecesarios de las copias utilizadas en la aplicación, especialmente geolocalización, verificando que el proceso funcione en los dispositivos compatibles.
+
+No actives la cámara sin consentimiento.
+
+No recopiles coordenadas GPS.
+
+No utilices reconocimiento facial.
+
+No transmitas fotografías a servicios externos.
+
+Incluye una galería filtrable por proyecto, visita, unidad y hallazgo.
+
+Permite consultar las fotografías junto a la ficha correspondiente.
+
+Antes de exportar, solicita revisar que la documentación gráfica esté autorizada y no contenga información restringida.
+
+---
+
+## 14. HERRAMIENTAS DE MEDICIÓN Y CÁLCULO
+
+Implementa una calculadora técnica offline integrada.
+
+Debe permitir calcular:
+
+- Área rectangular.
+- Área triangular.
+- Área circular.
+- Perímetros.
+- Volúmenes prismáticos.
+- Volúmenes cilíndricos.
+- Pendientes porcentuales.
+- Conversiones básicas de unidades.
+- Cantidades preliminares.
+
+Incluye fórmulas visibles y unidades consistentes.
+
+Ejemplos:
+
+Área rectangular = largo × ancho.
+
+Volumen prismático = largo × ancho × altura.
+
+Pendiente (%) = desnivel / distancia horizontal × 100.
+
+Permite guardar el resultado directamente en una ficha F-13.
+
+Identifica si el dato fue:
+
+- Medido directamente.
+- Calculado.
+- Estimado.
+- Declarado.
+- Pendiente de verificación.
+
+No confundas una medición preliminar de deterioro con una cantidad definitiva de obra.
+
+No realices dimensionamientos estructurales definitivos ni emitas certificaciones automáticas.
+
+---
+
+## 15. EDITOR DE CROQUIS
+
+Desarrolla un editor interactivo para realizar croquis locales de componentes constructivos autorizados.
+
+Debe funcionar sin conexión mediante Canvas o SVG.
+
+Incluye:
+
+- Cuadrícula.
+- Dibujo libre.
+- Líneas.
+- Rectángulos.
+- Círculos.
+- Flechas.
+- Textos.
+- Cotas.
+- Borrador.
+- Selección de objetos.
+- Deshacer.
+- Rehacer.
+- Zoom.
+- Desplazamiento.
+- Selección de colores.
+- Etiquetas de dimensiones.
+
+Permite guardar croquis con código CR-###.
+
+Relaciona los croquis con fichas F-13, hallazgos y necesidades.
+
+Conserva el modelo editable de los objetos y genera una imagen para exportación.
+
+Permite exportar PNG, SVG y datos editables del croquis.
+
+No presentes los croquis como planos CAD ni como dibujos necesariamente a escala, salvo que el usuario haya definido una escala verificable.
+
+Limita los croquis a los componentes civiles autorizados y evita recopilar distribuciones generales de instalaciones restringidas.
+
+---
+
+## 16. MÓDULO DE RIESGOS — F-14
+
+Implementa exactamente los campos oficiales de la ficha F-14, incluyendo:
+
+- Código de riesgo.
+- Actividad.
+- Peligro.
+- Consecuencia.
+- Probabilidad (P).
+- Severidad (S).
+- Valor del riesgo (P x S).
+- Clasificación del riesgo.
+- Medida preventiva.
+- Responsable.
+- Estado del control.
+- Verificación / seguimiento.
+- Observaciones.
+
+La probabilidad tendrá una escala entera de 1 a 5:
+
+1. Rara.
+2. Poco probable.
+3. Posible.
+4. Probable.
+5. Muy probable / frecuente.
+
+La severidad tendrá una escala entera de 1 a 5, utilizando las descripciones exactas contenidas en los documentos Revisión 02.
+
+Calcula automáticamente:
+
+Valor del riesgo = Probabilidad × Severidad.
+
+Clasificación:
+
+- 1 a 4: Bajo.
+- 5 a 9: Moderado.
+- 10 a 16: Alto.
+- 17 a 25: Crítico.
+
+Implementa una matriz visual interactiva de 5 × 5, con colores diferenciados y selección directa de probabilidad y severidad.
+
+Si P o S están pendientes, no calcules un valor artificial ni asignes una clasificación definitiva.
+
+Ejemplo obligatorio de prueba:
+
+P = 3.
+S = 4.
+Valor del riesgo = 12.
+Clasificación = Alto.
+
+Incluye un campo adicional claramente identificado como extensión informática para registrar si existe peligro inmediato.
+
+Ante peligro inmediato, muestra la instrucción de detener la actividad insegura y comunicarla al responsable competente, independientemente del resultado numérico.
+
+Aclara que las escalas son metodológicas y preliminares, no una certificación oficial de seguridad.
+
+---
+
+## 17. MATRIZ DE PRIORIZACIÓN — F-15
+
+Implementa los seis criterios definidos en la documentación:
+
+- Seguridad de las personas: 25 %.
+- Urgencia de intervención: 20 %.
+- Impacto institucional: 20 %.
+- Salubridad y habitabilidad: 15 %.
+- Viabilidad técnica y económica: 10 %.
+- Compatibilidad con el financiador: 10 %.
+
+Cada criterio tendrá una calificación entera entre 1 y 5.
+
+Si no existe evidencia, el criterio quedará pendiente, con valor null.
+
+No utilices cero como equivalente a información desconocida.
+
+Calcula:
+
+Aporte ponderado = calificación / 5 × peso porcentual.
+
+Puntaje parcial acumulado = suma de aportes evaluados.
+
+Ponderación pendiente = suma de pesos de criterios no evaluados.
+
+Puntaje final = suma de todos los aportes, únicamente cuando los seis criterios estén calificados.
+
+Incluye:
+
+- Sliders o selectores.
+- Indicadores de peso.
+- Gráfico de resultados.
+- Evidencia / justificación.
+- Validación técnica.
+- Comparación entre necesidades.
+- Tabla consolidada.
+- Identificación de evaluaciones incompletas.
+
+No ordenes evaluaciones incompletas como si fueran resultados finales.
+
+No inventes requisitos del financiador.
+
+Caso obligatorio de prueba:
+
+Calificaciones:
+
+4, 4, 3, 5, 4, pendiente.
+
+Resultado esperado:
+
+Puntaje parcial acumulado = 71/100.
+
+Ponderación pendiente = 10 %.
+
+Puntaje final = pendiente.
+
+Permite modificar los pesos desde una configuración técnica autorizada, verificando que sumen 100 %.
+
+Conserva la versión de ponderaciones utilizada en cada evaluación histórica.
+
+---
+
+## 18. SISTEMA DE CIERRE DE VISITA
+
+Crea una pantalla denominada AUDITORÍA ANTES DE RETIRARSE.
+
+Esta función será especialmente importante porque el usuario trabaja en lugares alejados.
+
+Antes de finalizar la visita, comprueba:
+
+- Información general.
+- Entrevistas.
+- Unidades de inspección.
+- Necesidades.
+- Formularios pertinentes.
+- Hallazgos.
+- Fotografías autorizadas.
+- Mediciones.
+- Croquis.
+- Riesgos.
+- Datos pendientes.
+- Estudios complementarios.
+- Documentación solicitada.
+- Relaciones entre registros.
+- Estado de respaldo.
+
+Genera un informe que contenga:
+
+- Número de fichas completas.
+- Número de fichas incompletas.
+- Formularios recomendados no creados.
+- Campos faltantes.
+- Mediciones faltantes.
+- Evidencias pendientes.
+- Inconsistencias.
+- Revisiones especializadas pendientes.
+- Tareas que podrían requerir otra visita.
+- Información que puede conseguirse posteriormente sin regresar a campo.
+
+Incluye botones para resolver directamente cada observación.
+
+El usuario podrá realizar un cierre provisional justificado, conservando todos los pendientes.
+
+No permitas declarar una visita revisada y completa si existen errores documentales críticos sin resolver.
+
+Diferencia entre cierre de visita, cierre documental y aprobación de fase.
+
+La aprobación de fase debe ser una acción explícita del usuario.
+
+No avances automáticamente de la fase 1 a la fase 2.
+
+---
+
+## 19. GESTIÓN DE PENDIENTES
+
+Implementa una bandeja de tareas.
+
+Cada pendiente deberá incluir:
+
+- Código.
+- Descripción.
+- Proyecto.
+- Visita.
+- Unidad de inspección.
+- Formulario relacionado.
+- Necesidad relacionada.
+- Tipo de información faltante.
+- Responsable por cargo.
+- Fecha objetivo.
+- Prioridad.
+- Estado.
+- Observaciones.
+- Evidencia de resolución.
+
+Clasifica los pendientes en:
+
+- Resolver durante la visita.
+- Solicitar documentación.
+- Realizar ensayo especializado.
+- Verificar información.
+- Revisar posteriormente.
+- Gestionar una visita complementaria.
+
+Incluye filtros y búsqueda.
+
+Permite marcar tareas como resueltas, aplazadas o justificadamente no aplicables.
+
+---
+
+## 20. DASHBOARD PRINCIPAL
+
+Diseña un panel de control profesional que muestre:
+
+- Proyecto activo.
+- Visita activa.
+- Estado de conexión.
+- Estado de almacenamiento.
+- Último guardado confirmado.
+- Último respaldo.
+- Número de unidades de inspección.
+- Número de necesidades.
+- Número de formularios.
+- Número de fotografías.
+- Número de mediciones.
+- Número de croquis.
+- Número de riesgos.
+- Número de pendientes.
+- Avance documental.
+- Recomendaciones del asistente.
+
+Incluye accesos directos a:
+
+- Nueva visita.
+- Relevamiento guiado.
+- Nueva unidad de inspección.
+- Nueva necesidad.
+- Nuevo hallazgo.
+- Cámara.
+- Mediciones.
+- Croquis.
+- Formularios.
+- Riesgos.
+- Pendientes.
+- Auditoría.
+- Exportación.
+- Respaldo.
+
+Utiliza datos reales de IndexedDB para todos los indicadores.
+
+No utilices números decorativos o datos simulados fuera de un modo demostración claramente identificado.
+
+---
+
+## 21. DISEÑO UX/UI PROFESIONAL
+
+La aplicación debe tener una estética sobria, técnica y profesional.
+
+Evita diseños genéricos generados por inteligencia artificial, degradados excesivos, efectos luminosos, animaciones innecesarias y tarjetas decorativas.
+
+Utiliza una identidad visual basada en:
+
+- Azul oscuro: #142D43.
+- Azul técnico: #367395.
+- Verde petróleo: #27826B.
+- Gris claro: #F3F5F7.
+- Blanco: #FFFFFF.
+- Ámbar para advertencias.
+- Rojo únicamente para errores y alertas críticas.
+
+Utiliza tipografía legible, instalada localmente.
+
+Diseña con prioridad Mobile-First.
+
+Incluye:
+
+- Botones suficientemente grandes para uso en campo.
+- Alto contraste para exteriores.
+- Modo claro.
+- Modo oscuro.
+- Navegación inferior en dispositivos móviles.
+- Menú lateral en escritorio.
+- Encabezados claros.
+- Indicadores de progreso.
+- Campos con unidades visibles.
+- Formularios divididos en secciones.
+- Ayuda contextual.
+- Buscador.
+- Filtros.
+- Confirmaciones para acciones destructivas.
+
+Adapta la interfaz al teclado virtual de Android.
+
+Evita que los botones principales queden ocultos detrás del teclado.
+
+---
+
+## 22. GUARDADO AUTOMÁTICO Y PROTECCIÓN CONTRA PÉRDIDA DE DATOS
+
+Este requisito es crítico.
+
+Implementa guardado automático frecuente de los cambios y guardado inmediato en operaciones importantes.
+
+Utiliza transacciones cuando corresponda.
+
+No muestres Datos guardados hasta que la operación haya sido confirmada por IndexedDB.
+
+Si ocurre un error:
+
+- Mantén los datos no guardados disponibles para recuperación cuando sea posible.
+- Informa al usuario.
+- Permite reintentar.
+- Evita que el usuario cierre accidentalmente un formulario con cambios pendientes cuando la plataforma permita advertirlo.
+
+Solicita almacenamiento persistente mediante navigator.storage.persist() cuando sea compatible.
+
+Consulta navigator.storage.estimate() y muestra la estimación de uso y capacidad.
+
+Informa si la persistencia fue concedida, denegada o no está disponible.
+
+Implementa alertas por espacio insuficiente.
+
+La aplicación deberá resistir, en la medida permitida por la plataforma:
+
+- Cierre accidental.
+- Reinicio del teléfono.
+- Pérdida de conexión.
+- Interrupción de la edición.
+- Actualizaciones del Service Worker.
+- Fallos durante una importación.
+- Errores de almacenamiento.
+
+No prometas que IndexedDB es un sistema infalible ni que los datos nunca podrán eliminarse.
+
+---
+
+## 23. RESPALDOS Y RESTAURACIÓN
+
+Implementa un sistema independiente de copias de seguridad.
+
+Un respaldo completo debe incluir:
+
+- Proyectos.
+- Visitas.
+- Formularios.
+- Respuestas.
+- Necesidades.
+- Hallazgos.
+- Fotografías.
+- Mediciones.
+- Croquis editables.
+- Riesgos.
+- Pendientes.
+- Configuración.
+- Relaciones entre registros.
+- Versión de la base de datos.
+- Versión de formularios.
+- Fecha de respaldo.
+- Manifiesto de archivos.
+- Comprobaciones de integridad SHA-256.
+
+Genera un archivo de respaldo portable que pueda restaurarse en otro dispositivo compatible.
+
+Implementa respaldo:
+
+- Por proyecto.
+- Por visita.
+- Completo.
+- Manual en cualquier momento.
+
+Incluye recordatorios locales de respaldo.
+
+Permite guardar o compartir el respaldo hacia un destino autorizado mediante las funciones disponibles del sistema operativo.
+
+No dependas de una carpeta específica de Android que el navegador no pueda utilizar.
+
+El sistema de restauración debe:
+
+1. Leer el archivo.
+2. Validar su estructura.
+3. Verificar integridad.
+4. Identificar la versión.
+5. Detectar posibles duplicados.
+6. Mostrar un resumen antes de importar.
+7. Solicitar confirmación.
+8. Restaurar mediante transacciones.
+9. Comprobar los registros importados.
+10. Informar el resultado.
+
+Nunca borres la información existente antes de comprobar que el respaldo es válido.
+
+Incluye una opción de respaldo cifrado mediante AES-GCM y derivación segura de clave a partir de una contraseña.
+
+No implementes algoritmos criptográficos propios.
+
+Aclara que perder la contraseña de un respaldo cifrado puede impedir recuperarlo.
+
+---
+
+## 24. GENERACIÓN DE DOCUMENTOS PDF
+
+Implementa generación de PDF completamente offline utilizando jsPDF y AutoTable u otras bibliotecas locales compatibles.
+
+Los documentos deben mantener una presentación profesional de ingeniería civil.
+
+Permite exportar:
+
+- Una ficha individual.
+- Todas las fichas de una unidad.
+- Todas las fichas de una necesidad.
+- Documentación de un módulo.
+- Documentación de una visita.
+- Documentación completa de un proyecto.
+- Registro fotográfico.
+- Matriz de riesgos.
+- Matriz de priorización.
+- Informe de pendientes.
+- Informe de auditoría.
+- Croquis.
+- Consolidado general.
+
+El PDF debe incluir:
+
+- Nombre del proyecto.
+- Código.
+- Fecha.
+- Revisión.
+- Identificación de ficha.
+- Nombre exacto de cada campo.
+- Datos registrados.
+- Unidades.
+- Estado de los datos pendientes.
+- Observaciones.
+- Fotografías autorizadas cuando corresponda.
+- Croquis relacionados.
+- Referencias cruzadas.
+- Numeración de páginas.
+
+Utiliza tamaño carta como formato predeterminado y permite seleccionar A4.
+
+Asegura:
+
+- Saltos de página correctos.
+- Encabezados repetidos.
+- Textos largos sin recortes.
+- Imágenes sin deformación.
+- Acentos y caracteres españoles.
+- Símbolos técnicos como m² y m³.
+- Márgenes adecuados.
+- Presentación legible al imprimir.
+
+El contenido debe provenir del mismo catálogo de formularios utilizado en la aplicación.
+
+Si existen datos pendientes, deben aparecer explícitamente en el documento.
+
+Permite exportar documentación provisional en cualquier momento sin exigir el cierre definitivo de la visita.
+
+---
+
+## 25. GENERACIÓN DE EXCEL EDITABLE
+
+Utiliza ExcelJS para generar archivos XLSX reales, editables y compatibles con Microsoft Excel 2021.
+
+No generes archivos HTML o CSV renombrados como XLSX.
+
+Incluye dos modalidades:
+
+### Modalidad A: Libro de fichas
+
+Reproduce la estructura del Libro Maestro Revisión 02, conservando los nombres exactos de campos y permitiendo consultar y editar los registros.
+
+Incluye una cantidad suficiente de registros sin límites artificiales de seis columnas.
+
+Cuando sea necesario, genera bloques u hojas adicionales identificables.
+
+### Modalidad B: Base de datos consolidada
+
+Genera tablas normalizadas, una fila por registro y una columna por campo.
+
+Incluye hojas para:
+
+- Instrucciones.
+- Datos generales.
+- Visitas.
+- Unidades de inspección.
+- Necesidades.
+- F-01 a F-16.
+- Hallazgos.
+- Fotografías.
+- Mediciones.
+- Croquis.
+- Riesgos.
+- Priorización.
+- Pendientes.
+- Consolidado.
+
+Incluye:
+
+- Encabezados.
+- Autofiltros.
+- Paneles inmovilizados.
+- Anchos de columna apropiados.
+- Ajuste de texto.
+- Formatos de fecha.
+- Formatos numéricos.
+- Unidades.
+- Fórmulas editables.
+- Validaciones.
+- Listas desplegables.
+- Formato condicional.
+- Referencias entre registros.
+- Identificadores únicos.
+
+Las fórmulas de F-14 y F-15 deben coincidir con los resultados de la aplicación.
+
+Los campos numéricos desconocidos deben quedar vacíos con su estado o justificación correspondiente, no convertirse en cero.
+
+Incluye exportación CSV complementaria en UTF-8, con delimitador configurable y protección frente a fórmulas inyectadas mediante texto.
+
+---
+
+## 26. GENERACIÓN DE WORD EDITABLE
+
+Utiliza la biblioteca docx u otra solución local compatible.
+
+Genera archivos DOCX reales.
+
+Permite exportar:
+
+- Fichas individuales.
+- Informe de relevamiento.
+- Informe de visita.
+- Diagnóstico preliminar documentado.
+- Registro fotográfico.
+- Inventario de hallazgos.
+- Informe de pendientes.
+- Documentación por módulo.
+- Consolidado general.
+
+Utiliza:
+
+- Estilos de títulos.
+- Tablas editables.
+- Numeración.
+- Encabezados.
+- Pies de página.
+- Fotografías insertadas.
+- Referencias.
+- Campos completos.
+
+No conviertas las páginas del PDF en imágenes dentro de Word como sustituto de contenido editable.
+
+No inventes diagnósticos, diseños, cantidades de obra ni conclusiones no respaldadas por registros.
+
+---
+
+## 27. EXPORTACIÓN MASIVA EN ZIP
+
+Implementa un botón denominado EXPORTAR EXPEDIENTE DE RELEVAMIENTO.
+
+Permite seleccionar:
+
+- Proyecto.
+- Visita.
+- Unidad.
+- Módulo.
+- Formularios.
+- Tipos de archivo.
+- Inclusión de fotografías.
+- Inclusión de croquis.
+- Inclusión de pendientes.
+- Inclusión de respaldo restaurable.
+
+Genera una estructura semejante a:
+
+PROYECTO_INF-001/
+
+    00_Informacion_general/
+    01_Formularios_PDF/
+    02_Formularios_editables/
+    03_Registro_fotografico/
+    04_Mediciones/
+    05_Croquis/
+    06_Matriz_de_riesgos/
+    07_Matriz_de_priorizacion/
+    08_Informe_de_pendientes/
+    09_Auditoria_del_relevamiento/
+    10_Consolidado_general/
+    11_Respaldo_restaurable/
+
+Si existen módulos confirmados, permite organizar copias de los documentos por módulo.
+
+Genera automáticamente nombres de archivos claros, únicos y seguros.
+
+Utiliza JSZip o una solución local compatible.
+
+Antes de generar el ZIP, muestra una estimación de tamaño y advierte si el dispositivo podría tener memoria o almacenamiento insuficiente.
+
+Permite exportar por partes en proyectos con muchas fotografías.
+
+No pierdas registros por cancelar una exportación.
+
+---
+
+## 28. SEGURIDAD Y PRIVACIDAD
+
+Implementa privacidad por diseño.
+
+La aplicación funcionará localmente sin cuentas externas obligatorias.
+
+No implementes:
+
+- Telemetría externa.
+- Publicidad.
+- Rastreadores.
+- Geolocalización automática.
+- Reconocimiento facial.
+- Envío automático de fotografías.
+- Sincronización automática con servicios externos.
+
+Incluye:
+
+- Validación de datos importados.
+- Protección frente a XSS.
+- Manejo seguro de archivos.
+- Validación de tipos y tamaños.
+- Protección de exportaciones CSV.
+- Políticas de contenido compatibles con la arquitectura.
+- Confirmaciones antes de eliminar información.
+- Papelera lógica o mecanismo de recuperación.
+- Historial local de cambios relevantes.
+
+Si se implementa un PIN local, aclara que una pantalla de bloqueo no equivale por sí sola al cifrado completo de la base de datos.
+
+Prioriza los respaldos cifrados y la seguridad del dispositivo.
+
+Para instalaciones restringidas, incluye una advertencia de que el usuario debe contar con autorización institucional para utilizar el dispositivo, recopilar datos y generar documentos.
+
+No almacenes credenciales institucionales, detalles operativos ni información ajena al relevamiento civil autorizado.
+
+---
+
+## 29. MODO DEMOSTRACIÓN Y APRENDIZAJE
+
+Incluye un proyecto ficticio de demostración basado en la Guía de Ejemplos Revisión 02.
+
+Debe contener ejemplos de:
+
+- Información general.
+- Entrevistas.
+- Necesidades.
+- Inspección arquitectónica.
+- Patologías.
+- Instalaciones.
+- Fotografías ilustrativas locales o marcadores claramente identificados.
+- Mediciones.
+- Croquis.
+- Riesgos.
+- Priorización.
+- Pendientes.
+
+El proyecto demostrativo debe estar completamente separado de los proyectos reales.
+
+Incluye un botón para cargar datos ficticios y otro para eliminar la demostración.
+
+No mezcles automáticamente ejemplos con registros reales.
+
+Todos los formularios deben ofrecer ayuda contextual y ejemplos incluso cuando no exista conexión a internet.
+
+---
+
+## 30. ESTRUCTURA DEL CÓDIGO
+
+Organiza el código en módulos mantenibles.
+
+Utiliza una estructura semejante a:
+
+    infracheck/
+      public/
+        icons/
+        fonts/
+      src/
+        app/
+        components/
+        features/
+          projects/
+          visits/
+          inspections/
+          forms/
+          needs/
+          findings/
+          photographs/
+          measurements/
+          sketches/
+          risks/
+          prioritization/
+          pending/
+          audit/
+          exports/
+          backups/
+        database/
+          schema/
+          migrations/
+          repositories/
+        domain/
+          models/
+          validation/
+          rules/
+          calculations/
+        schemas/
+          forms/
+        services/
+          pdf/
+          excel/
+          word/
+          zip/
+          storage/
+          security/
+        hooks/
+        utils/
+        styles/
+        tests/
+      e2e/
+      docs/
+      scripts/
+
+Mantén separación entre:
+
+- Presentación.
+- Lógica de negocio.
+- Persistencia.
+- Validación.
+- Motor de reglas.
+- Cálculos.
+- Exportación.
+- Seguridad.
+
+Evita componentes monolíticos.
+
+Utiliza TypeScript con comprobaciones estrictas.
+
+Documenta funciones complejas y decisiones arquitectónicas.
+
+---
+
+## 31. PRUEBAS OBLIGATORIAS
+
+No declares terminada la aplicación sin ejecutar pruebas.
+
+Implementa pruebas unitarias, de integración y de extremo a extremo.
+
+Comprueba como mínimo:
+
+1. Creación de proyectos.
+2. Creación de múltiples visitas.
+3. Creación de unidades de inspección.
+4. Creación de las 16 fichas.
+5. Fidelidad de campos a documentos originales.
+6. Validación de campos obligatorios.
+7. Validación de campos condicionales.
+8. Estados No aplica y Pendiente.
+9. Generación de códigos únicos.
+10. Relaciones entre registros.
+11. Guardado automático.
+12. Recuperación después de recargar.
+13. Funcionamiento sin conexión.
+14. Reapertura offline de la aplicación.
+15. Importación de fotografías.
+16. Vinculación de evidencias.
+17. Creación y edición de croquis.
+18. Cálculo de superficies y volúmenes.
+19. Fórmulas de riesgos.
+20. Clasificación de todos los resultados posibles de P × S.
+21. Cálculo de priorización.
+22. Control de criterios pendientes.
+23. Motor de recomendaciones.
+24. Rechazo justificado de recomendaciones.
+25. Auditoría documental.
+26. Generación de PDF.
+27. Generación de XLSX.
+28. Generación de DOCX.
+29. Generación de ZIP.
+30. Respaldo completo.
+31. Restauración de respaldo.
+32. Detección de respaldo corrupto.
+33. Detección de registros duplicados.
+34. Migración de base de datos.
+35. Actualización sin pérdida de datos.
+36. Manejo de errores de cuota de almacenamiento.
+37. Visualización en diferentes tamaños de pantalla.
+38. Compatibilidad con caracteres españoles y unidades técnicas.
+39. Ausencia de conexiones externas durante el relevamiento.
+40. Separación de datos demostrativos y reales.
+
+Ejecuta una prueba de campo simulada completa con múltiples unidades, necesidades y fichas.
+
+Ejecuta las funciones de exportación con la red desactivada.
+
+Valida que los archivos generados no estén corruptos y que los resultados coincidan con los registros de origen.
+
+Utiliza pruebas automatizadas en Chromium y emulación móvil.
+
+Diferencia claramente las pruebas automatizadas de las pruebas realizadas en un teléfono Android físico.
+
+Si no dispones de acceso al dispositivo físico, genera un protocolo de validación para que el usuario pueda ejecutarlo.
+
+No afirmes haber realizado pruebas que no ejecutaste.
+
+---
+
+## 32. IMPLEMENTACIÓN Y ENTREGABLES
+
+Trabaja dentro de una carpeta denominada INFRACHECK.
+
+Si estás ejecutándote en Windows y dispones de acceso y permisos, utiliza una carpeta de trabajo adecuada, documentando su ubicación exacta.
+
+Realiza la implementación en etapas internas:
+
+ETAPA A: Auditoría de documentos y catálogo de formularios.
+
+ETAPA B: Arquitectura, configuración y base de datos.
+
+ETAPA C: Formularios y gestión de registros.
+
+ETAPA D: Motor inteligente, auditoría y cálculos.
+
+ETAPA E: Fotografías, mediciones y croquis.
+
+ETAPA F: Exportaciones y respaldos.
+
+ETAPA G: PWA, instalación y funcionamiento offline.
+
+ETAPA H: Pruebas, correcciones y documentación.
+
+Estas etapas son internas del desarrollo de software y no requieren aprobación individual del usuario.
+
+No detengas el trabajo después de entregar únicamente una etapa inicial.
+
+Prioriza completar todas las funcionalidades esenciales antes de añadir características decorativas.
+
+Entrega:
+
+- Código fuente completo.
+- package.json.
+- package-lock.json.
+- Configuración de TypeScript.
+- Configuración de Vite.
+- Configuración PWA.
+- Service Worker.
+- Catálogo maestro de formularios.
+- Base de datos y migraciones.
+- Motor de reglas.
+- Pruebas unitarias.
+- Pruebas de integración.
+- Pruebas E2E.
+- Recursos gráficos locales.
+- Compilación de producción.
+- README.md.
+- Manual de instalación.
+- Manual de usuario.
+- Manual de respaldo y restauración.
+- Informe de auditoría documental.
+- Informe de pruebas.
+- Informe de limitaciones.
+- Lista de comprobación previa a una visita técnica.
+
+Crea también scripts para Windows:
+
+- INSTALAR_DEPENDENCIAS.bat.
+- INICIAR_DESARROLLO.bat.
+- COMPILAR_APLICACION.bat.
+- EJECUTAR_PRUEBAS.bat.
+- INICIAR_VISTA_PREVIA.bat.
+
+Los scripts deben incluir manejo de errores y mensajes comprensibles.
+
+No realices instalaciones globales innecesarias.
+
+No sobrescribas archivos existentes sin comprobar su función.
+
+---
+
+## 33. INSTALACIÓN EN ANDROID
+
+Documenta un procedimiento real y verificable para instalar la PWA en Android.
+
+Incluye:
+
+- Preparación de la compilación de producción.
+- Publicación autorizada de los archivos estáticos mediante HTTPS o configuración segura equivalente compatible.
+- Acceso inicial desde el teléfono.
+- Instalación de la aplicación.
+- Precarga de recursos.
+- Verificación de almacenamiento.
+- Creación de un registro de prueba.
+- Activación del modo avión.
+- Cierre y reapertura de la aplicación.
+- Creación de nuevos registros offline.
+- Captura o importación de evidencia.
+- Generación de PDF offline.
+- Generación de Excel offline.
+- Generación de Word offline.
+- Creación de respaldo.
+- Restauración de respaldo.
+
+No supongas que http://localhost de la computadora es accesible directamente desde Android.
+
+No dependas de una computadora que deba permanecer encendida durante la visita de campo.
+
+No publiques información real del usuario ni documentos institucionales en un servidor público.
+
+Si utilizas un alojamiento estático autorizado, publica únicamente el código compilado y los recursos genéricos necesarios.
+
+Los datos reales de campo deben permanecer en el dispositivo.
+
+Si la institución requiere un método de distribución diferente, documenta como alternativa una futura compilación Android mediante Capacitor, sin sustituir automáticamente el alcance PWA.
+
+---
+
+## 34. CRITERIOS DE ACEPTACIÓN FINAL
+
+La aplicación solamente podrá considerarse lista para validación de campo cuando:
+
+- Las 16 fichas estén disponibles.
+- Los campos coincidan con los documentos originales.
+- Los formularios sean fáciles de utilizar desde Android.
+- El motor identifique fichas pertinentes y datos faltantes.
+- Los datos se guarden localmente.
+- Los registros puedan recuperarse.
+- El funcionamiento offline haya sido probado.
+- Las fórmulas sean correctas.
+- Se puedan registrar fotografías autorizadas.
+- Se puedan realizar mediciones.
+- Se puedan crear croquis.
+- Se puedan generar PDF.
+- Se puedan generar Excel editables.
+- Se puedan generar Word editables.
+- Se pueda exportar un ZIP.
+- Se pueda crear y restaurar un respaldo.
+- Las actualizaciones no eliminen registros.
+- Exista documentación de instalación.
+- Exista documentación de usuario.
+- Las limitaciones conocidas estén documentadas.
+- Las pruebas ejecutadas tengan resultados verificables.
+
+Si alguna funcionalidad no está implementada, no la declares completada.
+
+Si alguna prueba falla, investiga, corrige y vuelve a ejecutar las pruebas pertinentes.
+
+No garantices ausencia absoluta de errores.
+
+Entrega un informe final con una tabla que indique:
+
+- Funcionalidad.
+- Estado real.
+- Prueba realizada.
+- Resultado.
+- Limitaciones.
+- Archivo o módulo responsable.
+
+---
+
+## 35. INSTRUCCIÓN FINAL DE EJECUCIÓN
+
+Comienza ahora.
+
+Primero inspecciona el entorno de desarrollo y los documentos Revisión 02 proporcionados.
+
+Después crea un plan técnico interno y procede directamente a la implementación.
+
+No me entregues solamente explicaciones de lo que podría realizarse.
+
+Crea todos los archivos necesarios, instala las dependencias del proyecto cuando sea necesario y esté permitido, ejecuta la compilación, ejecuta las pruebas, corrige los errores y verifica la generación de documentos.
+
+Si una limitación del entorno impide completar alguna función, desarrolla todas las demás funcionalidades posibles y documenta claramente el impedimento.
+
+No inventes resultados de pruebas ni afirmes que una aplicación fue instalada en un dispositivo al que no tienes acceso.
+
+El resultado debe ser una aplicación profesional, funcional, mantenible, verificable y preparada para trabajar sin conexión durante un relevamiento técnico de infraestructura.
+
+Mi objetivo es viajar únicamente con mi teléfono o tableta y los instrumentos de medición necesarios, utilizando esta aplicación como herramienta principal para registrar información y comprobar que no olvido datos indispensables antes de retirarme del lugar.

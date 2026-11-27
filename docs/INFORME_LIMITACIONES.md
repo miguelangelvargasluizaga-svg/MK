@@ -1,0 +1,8 @@
+# Informe de Limitaciones Técnicas y Alcance — INFRACHECK
+
+1. **Carácter preliminar del relevamiento**: Esta aplicación es una herramienta de apoyo al relevamiento técnico y diagnóstico preliminar en campo. No sustituye cálculo estructural, ensayos de laboratorio o destructivos/no destructivos, estudios geotécnicos, certificaciones eléctricas/gas, planos CAD ni levantamientos topográficos oficiales.
+2. **Ausencia de los 5 archivos externos Revisión 02**: Como se detalla en `INFORME_AUDITORIA_DOCUMENTAL.md`, las escalas descriptivas detalladas de severidad (`F-14`), los textos literales de campos y los formatos impresos exactos de `Rev. 02` son provisionales hasta que se adjunten los 5 documentos originales.
+3. **Dependencia del almacenamiento local del navegador (IndexedDB)**: Si el usuario limpia los datos del sitio desde la configuración de Chrome/Android o utiliza ventanas de incógnito, IndexedDB puede borrarse. Es obligatorio generar respaldos portables `.infracheck.json` / `.infracheck.enc.json` antes de retirarse de sitio.
+4. **Requisitos de cámara y Service Worker**: En dispositivos móviles reales, `navigator.mediaDevices.getUserMedia` y el registro del Service Worker exigen **HTTPS** (o `localhost` vía reenvío ADB). Si se abre por HTTP simple en IP local, el navegador bloqueará la cámara y el caché PWA.
+5. **Croquis sin escala métrica verificable**: Los croquis `CR-###` son esquemas de referencia; solo deben interpretarse con escala si el ingeniero activa y documenta explícitamente una escala verificable medida en sitio.
+6. **Cifrado AES-GCM**: Si se cifra un respaldo portable con contraseña, no existe mecanismo de recuperación en caso de olvido.

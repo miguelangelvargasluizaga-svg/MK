@@ -1,0 +1,6 @@
+{
+  "name": "INFRACHECK — Relevamiento de Infraestructura",
+  "description": "Sistema integral offline-first para relevamiento técnico, diagnóstico preliminar y gestión documental de infraestructura civil.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
